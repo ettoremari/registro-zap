@@ -1,0 +1,186 @@
+.page {
+  width: min(100% - 32px, 760px);
+  margin: 56px auto;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.brand-mark {
+  display: grid;
+  flex: 0 0 48px;
+  height: 48px;
+  place-items: center;
+  border-radius: 14px;
+  background: #dcefe9;
+  color: #155e50;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: #477a6d;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+h1 {
+  margin: 0;
+  color: #18332e;
+  font-size: clamp(28px, 6vw, 38px);
+  line-height: 1.15;
+}
+
+.intro {
+  margin: 10px 0 0;
+  color: #5d706b;
+  font-size: 16px;
+}
+
+.record-form {
+  display: grid;
+  gap: 20px;
+  padding: clamp(20px, 5vw, 34px);
+  border: 1px solid #dfe9e5;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 12px 40px rgb(25 62 52 / 7%);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 16px;
+}
+
+label {
+  display: grid;
+  gap: 8px;
+  color: #264a40;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.optional {
+  color: #7a8c86;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+input,
+textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #cbd9d3;
+  border-radius: 9px;
+  background: #fff;
+  color: #213b34;
+  font: inherit;
+  font-size: 15px;
+  padding: 12px 13px;
+}
+
+input:focus,
+textarea:focus {
+  border-color: #31826c;
+  outline: 3px solid rgb(49 130 108 / 16%);
+}
+
+textarea {
+  resize: vertical;
+}
+
+.upload-field input {
+  padding: 10px;
+  background: #f7faf8;
+}
+
+.file-summary {
+  color: #477a6d;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+button {
+  min-height: 48px;
+  border: 0;
+  border-radius: 10px;
+  background: #176957;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+button:hover:not(:disabled) {
+  background: #105544;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #477a6d;
+  font-size: 13px;
+}
+
+.progress-track {
+  height: 8px;
+  flex: 1;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #e5eeea;
+}
+
+.progress-value {
+  height: 100%;
+  border-radius: inherit;
+  background: #31826c;
+  transition: width 0.15s ease;
+}
+
+.notice {
+  margin: 0;
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 14px;
+}
+
+.error {
+  background: #fff0ef;
+  color: #8d2923;
+}
+
+.success {
+  background: #eaf6ef;
+  color: #185c3d;
+}
+
+.privacy-note {
+  margin: -8px 0 0;
+  color: #71817c;
+  font-size: 12px;
+  text-align: center;
+}
+
+@media (max-width: 560px) {
+  .page {
+    margin: 28px auto;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
