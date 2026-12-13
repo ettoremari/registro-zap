@@ -1,0 +1,201 @@
+import { useRef, useState } from 'react'
+import './App.css'
+
+const apiUrl = (import.meta.env.VITE_API_URL ?? 'http://localhost:3001').replace(
+  /\/$/,
+  '',
+)
+const maxPhotos = 5
+const maxPhotoSize = 5 * 1024 * 1024
+
+function localDate() {
+  const date = new Date()
+  return [
+    date.getFullYear(),
+    String(date.getMonth() + 1).padStart(2, '0'),
+    String(date.getDate()).padStart(2, '0'),
+  ].join('-')
+}
+
+function App() {
+  const photoInput = useRef<HTMLInputElement>(null)
+  const [date, setDate] = useState(localDate)
+  const [location, setLocation] = useState('')
+  const [responsible, setResponsible] = useState('')
+  const [observations, setObservations] = useState('')
+  const [photos, setPhotos] = useState<File[]>([])
+  const [submitting, setSubmitting] = useState(false)
+  const [progress, setProgress] = useState(0)
+  const [message, setMessage] = useState('')
+  const [error, setError] = useState('')
+
+  function selectPhotos(files: FileList | null) {
+    const selected = Array.from(files ?? [])
+    if (selected.length > maxPhotos) {
+      setError(`Selecione no máximo ${maxPhotos} fotos por registro.`)
+      setPhotos([])
+      return
+    }
+    if (selected.some((file) => file.size > maxPhotoSize)) {
+      setError('Cada foto deve ter no máximo 5 MB.')
+      setPhotos([])
+      return
+    }
+    if (selected.some((file) => !['image/jpeg', 'image/png', 'image/webp'].includes(file.type))) {
+      setError('Use fotos nos formatos JPG, PNG ou WebP.')
+      setPhotos([])
+      return
+    }
+    setError('')
+    setPhotos(selected)
+  }
+
+  function submitRecord(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    setSubmitting(true)
+    setProgress(0)
+    setMessage('')
+    setError('')
+
+    const body = new FormData()
+    body.append('date', date)
+    body.append('location', location)
+    body.append('responsible', responsible)
+    body.append('observations', observations)
+    photos.forEach((photo) => body.append('photos', photo))
+
+    const request = new XMLHttpRequest()
+    request.open('POST', `${apiUrl}/api/records`)
+    request.upload.onprogress = (event) => {
+      if (event.lengthComputable) {
+        setProgress(Math.round((event.loaded / event.total) * 100))
+      }
+    }
+    request.onload = () => {
+      setSubmitting(false)
+      try {
+        const result = JSON.parse(request.responseText) as {
+          error?: string
+          message?: string
+          folderName?: string
+        }
+        if (request.status >= 200 && request.status < 300) {
+          setMessage(`Enviado para a pasta “${result.folderName}”.`)
+          setLocation('')
+          setResponsible('')
+          setObservations('')
+          setPhotos([])
+          if (photoInput.current) photoInput.current.value = ''
+        } else {
+          setError(result.error ?? 'Não foi possível enviar o registro.')
+        }
+      } catch {
+        setError('O servidor retornou uma resposta inválida.')
+      }
+    }
+    request.onerror = () => {
+      setSubmitting(false)
+      setError('Não foi possível conectar ao servidor. Tente novamente.')
+    }
+    request.send(body)
+  }
+
+  return (
+    <main className="page">
+      <header className="header">
+        <div className="brand-mark" aria-hidden="true">RD</div>
+        <div>
+          <p className="eyebrow">REGISTRO ZAP</p>
+          <h1>Registro de vacinação</h1>
+          <p className="intro">
+            Envie as informações e fotos da ação. O registro será organizado no Cloudflare R2.
+          </p>
+        </div>
+      </header>
+
+      <form className="record-form" onSubmit={submitRecord}>
+        <div className="form-grid">
+          <label>
+            Data da vacinação
+            <input
+              type="date"
+              value={date}
+              onChange={(event) => setDate(event.target.value)}
+              required
+            />
+          </label>
+          <label>
+            Local
+            <input
+              type="text"
+              value={location}
+              onChange={(event) => setLocation(event.target.value)}
+              maxLength={200}
+              placeholder="Ex.: UBS Central"
+              required
+            />
+          </label>
+        </div>
+
+        <label>
+          Responsável <span className="optional">(opcional)</span>
+          <input
+            type="text"
+            value={responsible}
+            onChange={(event) => setResponsible(event.target.value)}
+            maxLength={200}
+            placeholder="Nome de quem está enviando"
+          />
+        </label>
+
+        <label>
+          Lista e informações da vacinação <span className="optional">(opcional)</span>
+          <textarea
+            value={observations}
+            onChange={(event) => setObservations(event.target.value)}
+            maxLength={5000}
+            rows={5}
+            placeholder="Informe vacinas, quantidades, público atendido ou outras informações básicas."
+          />
+        </label>
+
+        <label className="upload-field">
+          Fotos <span className="optional">(JPG, PNG ou WebP; até 5 fotos de 5 MB)</span>
+          <input
+            ref={photoInput}
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            multiple
+            onChange={(event) => selectPhotos(event.target.files)}
+          />
+          {photos.length > 0 && (
+            <span className="file-summary">
+              {photos.length} {photos.length === 1 ? 'foto selecionada' : 'fotos selecionadas'}
+            </span>
+          )}
+        </label>
+
+        {submitting && (
+          <div className="progress-wrap" aria-live="polite">
+            <div className="progress-track">
+              <div className="progress-value" style={{ width: `${progress}%` }} />
+            </div>
+            <span>{progress}%</span>
+          </div>
+        )}
+
+        {error && <p className="notice error" role="alert">{error}</p>}
+        {message && <p className="notice success" role="status">{message}</p>}
+
+        <button type="submit" disabled={submitting}>
+          {submitting ? 'Enviando…' : 'Enviar registro'}
+        </button>
+        <p className="privacy-note">
+          Os arquivos são enviados ao armazenamento R2 configurado pelo responsável pelo aplicativo.
+        </p>
+      </form>
+    </main>
+  )
+}
+
+export default App
