@@ -28,7 +28,7 @@ const upload = multer({
   limits: {
     fileSize: maxFileSizeMb * 1024 * 1024,
     files: maxPhotos,
-    fields: 4,
+    fields: 6,
     fieldSize: 20000,
   },
   fileFilter: (_request, file, callback) => {
@@ -63,7 +63,14 @@ app.post(
   upload.array('photos', maxPhotos),
   async (request, response) => {
     try {
-      const { date, location, responsible = '', observations = '' } = request.body
+      const {
+        date,
+        location,
+        responsible = '',
+        vaccinesPerformed,
+        remainingStock,
+        vaccinationInfo = '',
+      } = request.body
       if (typeof date !== 'string' || !isValidVaccinationDate(date)) {
         response.status(400).json({ error: 'Informe uma data válida.' })
         return
@@ -80,9 +87,25 @@ app.post(
         })
         return
       }
-      if (typeof observations !== 'string' || observations.length > 5000) {
+      const isNonNegativeInteger = (value: unknown) =>
+        typeof value === 'string' &&
+        /^\d+$/.test(value) &&
+        Number.isSafeInteger(Number(value))
+      if (!isNonNegativeInteger(vaccinesPerformed)) {
         response.status(400).json({
-          error: 'As observações devem ter até 5000 caracteres.',
+          error: 'Informe um número inteiro válido de vacinas realizadas.',
+        })
+        return
+      }
+      if (!isNonNegativeInteger(remainingStock)) {
+        response.status(400).json({
+          error: 'Informe um número inteiro válido para o estoque restante.',
+        })
+        return
+      }
+      if (typeof vaccinationInfo !== 'string' || vaccinationInfo.length > 5000) {
+        response.status(400).json({
+          error: 'As informações da vacinação devem ter até 5000 caracteres.',
         })
         return
       }
@@ -94,7 +117,9 @@ app.post(
         date,
         location: location.trim(),
         responsible: responsible.trim(),
-        observations: observations.trim(),
+        vaccinesPerformed: Number(vaccinesPerformed),
+        remainingStock: Number(remainingStock),
+        vaccinationInfo: vaccinationInfo.trim(),
         photos: files,
       })
       response.status(201).json({
@@ -145,4 +170,3 @@ app.use(
     response.status(500).json({ error: 'Erro interno ao processar o pedido.' })
   },
 )
-

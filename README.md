@@ -56,7 +56,7 @@ npm run test
 
 ## Integrações
 
-O formulário aceita data, local, responsável, observações e até cinco fotos JPG, PNG ou WebP de até 5 MB cada. Os objetos ficam sob `REGISTROS/AAAA-MM-DD - Local/`; nomes repetidos recebem um sufixo numérico. Cada prefixo contém `registro.txt` e as fotos.
+O formulário aceita data, local, número de vacinas realizadas, estoque restante, responsável, informações da vacinação e até cinco fotos JPG, PNG ou WebP de até 5 MB cada. Os campos de número de vacinas realizadas e estoque restante aceitam inteiros não negativos. Os objetos ficam sob `REGISTROS/AAAA-MM-DD - Local/`; nomes repetidos recebem um sufixo numérico. Cada prefixo contém `registro.txt` e as fotos.
 
 Configure as variáveis R2 no backend ou como segredos do ambiente de hospedagem. Nunca coloque chaves no frontend, em commits ou em mensagens públicas.
 

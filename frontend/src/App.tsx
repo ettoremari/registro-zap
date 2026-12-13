@@ -22,7 +22,9 @@ function App() {
   const [date, setDate] = useState(localDate)
   const [location, setLocation] = useState('')
   const [responsible, setResponsible] = useState('')
-  const [observations, setObservations] = useState('')
+  const [vaccinesPerformed, setVaccinesPerformed] = useState('')
+  const [remainingStock, setRemainingStock] = useState('')
+  const [vaccinationInfo, setVaccinationInfo] = useState('')
   const [photos, setPhotos] = useState<File[]>([])
   const [submitting, setSubmitting] = useState(false)
   const [progress, setProgress] = useState(0)
@@ -61,7 +63,9 @@ function App() {
     body.append('date', date)
     body.append('location', location)
     body.append('responsible', responsible)
-    body.append('observations', observations)
+    body.append('vaccinesPerformed', vaccinesPerformed)
+    body.append('remainingStock', remainingStock)
+    body.append('vaccinationInfo', vaccinationInfo)
     photos.forEach((photo) => body.append('photos', photo))
 
     const request = new XMLHttpRequest()
@@ -83,7 +87,9 @@ function App() {
           setMessage(`Enviado para a pasta “${result.folderName}”.`)
           setLocation('')
           setResponsible('')
-          setObservations('')
+          setVaccinesPerformed('')
+          setRemainingStock('')
+          setVaccinationInfo('')
           setPhotos([])
           if (photoInput.current) photoInput.current.value = ''
         } else {
@@ -149,13 +155,37 @@ function App() {
         </label>
 
         <label>
-          Lista e informações da vacinação <span className="optional">(opcional)</span>
+          Número de vacinas realizadas
+          <input
+            type="number"
+            value={vaccinesPerformed}
+            onChange={(event) => setVaccinesPerformed(event.target.value)}
+            min="0"
+            step="1"
+            required
+          />
+        </label>
+
+        <label>
+          Estoque restante
+          <input
+            type="number"
+            value={remainingStock}
+            onChange={(event) => setRemainingStock(event.target.value)}
+            min="0"
+            step="1"
+            required
+          />
+        </label>
+
+        <label>
+          Informações da vacinação <span className="optional">(opcional)</span>
           <textarea
-            value={observations}
-            onChange={(event) => setObservations(event.target.value)}
+            value={vaccinationInfo}
+            onChange={(event) => setVaccinationInfo(event.target.value)}
             maxLength={5000}
             rows={5}
-            placeholder="Informe vacinas, quantidades, público atendido ou outras informações básicas."
+            placeholder="Informe vacinas, público atendido ou outras informações básicas."
           />
         </label>
 

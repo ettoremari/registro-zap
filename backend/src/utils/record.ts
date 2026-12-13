@@ -59,7 +59,9 @@ export function createRecordDocument(input: {
   date: string
   location: string
   responsible: string
-  observations: string
+  vaccinesPerformed: number
+  remainingStock: number
+  vaccinationInfo: string
   photoNames: string[]
 }) {
   const lines = [
@@ -67,9 +69,11 @@ export function createRecordDocument(input: {
     `Data: ${input.date}`,
     `Local: ${input.location}`,
     `Responsável: ${input.responsible || 'Não informado'}`,
+    `Número de vacinas realizadas: ${input.vaccinesPerformed}`,
+    `Estoque restante: ${input.remainingStock}`,
     '',
-    'Informações:',
-    input.observations || 'Nenhuma observação informada.',
+    'Informações da vacinação:',
+    input.vaccinationInfo || 'Nenhuma informação informada.',
     '',
     'Fotos:',
     ...(input.photoNames.length > 0 ? input.photoNames : ['Nenhuma foto anexada.']),

@@ -37,7 +37,9 @@ test('uploads the record and photos under a unique R2 prefix', async (context) =
       date: '2026-02-28',
       location: 'UBS Central',
       responsible: 'Ana',
-      observations: 'Dose da manhã',
+      vaccinesPerformed: 12,
+      remainingStock: 35,
+      vaccinationInfo: 'Ação realizada pela manhã',
       photos: [
         {
           buffer: Buffer.from([0xff, 0xd8, 0xff]),

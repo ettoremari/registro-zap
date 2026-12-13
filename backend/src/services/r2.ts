@@ -60,7 +60,9 @@ export async function createR2Upload(input: {
   date: string
   location: string
   responsible: string
-  observations: string
+  vaccinesPerformed: number
+  remainingStock: number
+  vaccinationInfo: string
   photos: Express.Multer.File[]
 }, client = getR2Client()) {
   const bucket = process.env.CLOUDFLARE_R2_BUCKET
@@ -83,7 +85,9 @@ export async function createR2Upload(input: {
     date: input.date,
     location: input.location,
     responsible: input.responsible,
-    observations: input.observations,
+    vaccinesPerformed: input.vaccinesPerformed,
+    remainingStock: input.remainingStock,
+    vaccinationInfo: input.vaccinationInfo,
     photoNames,
   })
 

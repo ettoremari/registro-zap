@@ -24,12 +24,16 @@ test('writes the submitted fields and attached photos into the text document', (
     date: '2026-02-28',
     location: 'UBS Central',
     responsible: 'Ana',
-    observations: 'Dose da manhã',
+    vaccinesPerformed: 12,
+    remainingStock: 35,
+    vaccinationInfo: 'Ação realizada pela manhã',
     photoNames: ['foto-01.jpg'],
   })
   assert.match(content, /Data: 2026-02-28/)
   assert.match(content, /Local: UBS Central/)
-  assert.match(content, /Dose da manhã/)
+  assert.match(content, /Número de vacinas realizadas: 12/)
+  assert.match(content, /Estoque restante: 35/)
+  assert.match(content, /Informações da vacinação:\nAção realizada pela manhã/)
   assert.match(content, /foto-01\.jpg/)
 })
 
