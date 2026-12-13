@@ -5,8 +5,8 @@
 O Registro Zap é dividido em duas aplicações independentes:
 
 - `frontend/`: interface React com Vite e TypeScript.
-- `backend/`: API Express com TypeScript.
-- `docs/`: documentação técnica e operacional.
+- `backend/`: API Express com TypeScript. `src/index.ts` executa o servidor local; `src/worker.ts` é o ponto de entrada para Cloudflare Workers.
+- `docs/`: documentação técnica, operacional e de deploy.
 
 ## Fluxo
 
@@ -15,7 +15,7 @@ O Registro Zap é dividido em duas aplicações independentes:
 3. O backend cria um prefixo único no bucket Cloudflare R2 e envia o TXT e as fotos.
 4. O frontend apresenta o resultado do envio.
 
-O R2 é acessado pela API compatível com S3. As credenciais ficam exclusivamente no backend; objetos não são publicados automaticamente.
+O R2 é acessado pela API compatível com S3. As credenciais ficam exclusivamente no backend; objetos não são publicados automaticamente. No Cloudflare Workers, o backend usa o adaptador HTTP para Express e o modo Node.js compatível.
 
 ## Estrutura de dados planejada
 

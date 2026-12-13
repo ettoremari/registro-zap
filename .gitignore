@@ -2,6 +2,10 @@ node_modules/
 dist/
 .env
 .env.local
+.dev.vars
+.dev.vars.*
+backend/worker-configuration.d.ts
+backend/.wrangler/
 *.log
 .DS_Store
 coverage/
