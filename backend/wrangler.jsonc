@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "registro-zap-api",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "alias": {
+    "@aws-sdk/xml-builder": "@aws-sdk/xml-builder/dist-cjs/index.js"
+  },
+  "vars": {
+    "CORS_ORIGIN": "https://registro-zap.pages.dev",
+    "MAX_FILE_SIZE_MB": "5",
+    "MAX_PHOTOS_PER_RECORD": "5",
+    "UPLOAD_RATE_LIMIT_PER_WINDOW": "10"
+  },
+  "observability": {
+    "enabled": true
+  }
+}
