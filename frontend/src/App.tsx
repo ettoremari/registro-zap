@@ -5,7 +5,7 @@ const apiUrl = (import.meta.env.VITE_API_URL ?? 'http://localhost:3001').replace
   /\/$/,
   '',
 )
-const maxPhotos = 5
+const maxPhotos = 20
 const maxPhotoSize = 5 * 1024 * 1024
 
 function localDate() {
@@ -218,7 +218,7 @@ function App() {
         </label>
 
         <label className="upload-field">
-          Fotos <span className="optional">(JPG, PNG ou WebP; até 5 fotos de 5 MB)</span>
+          Fotos <span className="optional">(JPG, PNG ou WebP; até 20 fotos de 5 MB)</span>
           <input
             ref={photoInput}
             type="file"
