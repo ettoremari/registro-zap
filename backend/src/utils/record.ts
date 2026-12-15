@@ -58,7 +58,7 @@ export function validateImage(
 export function createRecordDocument(input: {
   date: string
   location: string
-  vaccinationLocation: string
+  vaccineType: string
   responsible: string
   vaccinatorName: string
   vaccinesPerformed: number
@@ -70,7 +70,7 @@ export function createRecordDocument(input: {
     'Registro de vacinação',
     `Data: ${input.date}`,
     `Local: ${input.location}`,
-    `Local de vacinação: ${input.vaccinationLocation}`,
+    `Tipo de Vacina: ${input.vaccineType}`,
     `Responsável: ${input.responsible || 'Não informado'}`,
     `Nome de quem fez a vacina: ${input.vaccinatorName || 'Não informado'}`,
     `Número de vacinas realizadas: ${input.vaccinesPerformed}`,
