@@ -62,7 +62,7 @@ app.post(
       const {
         date,
         location,
-        vaccinationLocation,
+        vaccineType,
         responsible = '',
         vaccinatorName = '',
         vaccinesPerformed,
@@ -79,13 +79,9 @@ app.post(
         })
         return
       }
-      if (
-        typeof vaccinationLocation !== 'string' ||
-        !vaccinationLocation.trim() ||
-        vaccinationLocation.length > 200
-      ) {
+      if (typeof vaccineType !== 'string' || !vaccineType.trim() || vaccineType.length > 200) {
         response.status(400).json({
-          error: 'Informe o local de vacinação com até 200 caracteres.',
+          error: 'Informe o tipo de vacina com até 200 caracteres.',
         })
         return
       }
@@ -130,7 +126,7 @@ app.post(
       const result = await createR2Upload({
         date,
         location: location.trim(),
-        vaccinationLocation: vaccinationLocation.trim(),
+        vaccineType: vaccineType.trim(),
         responsible: responsible.trim(),
         vaccinatorName: vaccinatorName.trim(),
         vaccinesPerformed: Number(vaccinesPerformed),
