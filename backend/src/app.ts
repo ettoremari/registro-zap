@@ -28,7 +28,7 @@ const upload = multer({
   limits: {
     fileSize: maxFileSizeMb * 1024 * 1024,
     files: maxPhotos,
-    fields: 6,
+    fields: 7,
     fieldSize: 20000,
   },
   fileFilter: (_request, file, callback) => {
@@ -67,6 +67,7 @@ app.post(
         date,
         location,
         responsible = '',
+        vaccinatorName = '',
         vaccinesPerformed,
         remainingStock,
         vaccinationInfo = '',
@@ -84,6 +85,12 @@ app.post(
       if (typeof responsible !== 'string' || responsible.length > 200) {
         response.status(400).json({
           error: 'O nome do responsável deve ter até 200 caracteres.',
+        })
+        return
+      }
+      if (typeof vaccinatorName !== 'string' || vaccinatorName.length > 200) {
+        response.status(400).json({
+          error: 'O nome de quem aplicou a vacina deve ter até 200 caracteres.',
         })
         return
       }
@@ -117,6 +124,7 @@ app.post(
         date,
         location: location.trim(),
         responsible: responsible.trim(),
+        vaccinatorName: vaccinatorName.trim(),
         vaccinesPerformed: Number(vaccinesPerformed),
         remainingStock: Number(remainingStock),
         vaccinationInfo: vaccinationInfo.trim(),

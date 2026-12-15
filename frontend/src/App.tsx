@@ -22,6 +22,7 @@ function App() {
   const [date, setDate] = useState(localDate)
   const [location, setLocation] = useState('')
   const [responsible, setResponsible] = useState('')
+  const [vaccinatorName, setVaccinatorName] = useState('')
   const [vaccinesPerformed, setVaccinesPerformed] = useState('')
   const [remainingStock, setRemainingStock] = useState('')
   const [vaccinationInfo, setVaccinationInfo] = useState('')
@@ -63,6 +64,7 @@ function App() {
     body.append('date', date)
     body.append('location', location)
     body.append('responsible', responsible)
+    body.append('vaccinatorName', vaccinatorName)
     body.append('vaccinesPerformed', vaccinesPerformed)
     body.append('remainingStock', remainingStock)
     body.append('vaccinationInfo', vaccinationInfo)
@@ -87,6 +89,7 @@ function App() {
           setMessage(`Enviado para a pasta “${result.folderName}”.`)
           setLocation('')
           setResponsible('')
+          setVaccinatorName('')
           setVaccinesPerformed('')
           setRemainingStock('')
           setVaccinationInfo('')
@@ -151,6 +154,17 @@ function App() {
             onChange={(event) => setResponsible(event.target.value)}
             maxLength={200}
             placeholder="Nome de quem está enviando"
+          />
+        </label>
+
+        <label>
+          Nome de quem fez a vacina <span className="optional">(opcional)</span>
+          <input
+            type="text"
+            value={vaccinatorName}
+            onChange={(event) => setVaccinatorName(event.target.value)}
+            maxLength={200}
+            placeholder="Nome de quem aplicou a vacina"
           />
         </label>
 

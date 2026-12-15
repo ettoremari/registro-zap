@@ -24,6 +24,7 @@ test('writes the submitted fields and attached photos into the text document', (
     date: '2026-02-28',
     location: 'UBS Central',
     responsible: 'Ana',
+    vaccinatorName: 'João Silva',
     vaccinesPerformed: 12,
     remainingStock: 35,
     vaccinationInfo: 'Ação realizada pela manhã',
@@ -31,6 +32,7 @@ test('writes the submitted fields and attached photos into the text document', (
   })
   assert.match(content, /Data: 2026-02-28/)
   assert.match(content, /Local: UBS Central/)
+  assert.match(content, /Nome de quem fez a vacina: João Silva/)
   assert.match(content, /Número de vacinas realizadas: 12/)
   assert.match(content, /Estoque restante: 35/)
   assert.match(content, /Informações da vacinação:\nAção realizada pela manhã/)

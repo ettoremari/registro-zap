@@ -59,6 +59,7 @@ export function createRecordDocument(input: {
   date: string
   location: string
   responsible: string
+  vaccinatorName: string
   vaccinesPerformed: number
   remainingStock: number
   vaccinationInfo: string
@@ -69,6 +70,7 @@ export function createRecordDocument(input: {
     `Data: ${input.date}`,
     `Local: ${input.location}`,
     `Responsável: ${input.responsible || 'Não informado'}`,
+    `Nome de quem fez a vacina: ${input.vaccinatorName || 'Não informado'}`,
     `Número de vacinas realizadas: ${input.vaccinesPerformed}`,
     `Estoque restante: ${input.remainingStock}`,
     '',

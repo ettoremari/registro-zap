@@ -60,6 +60,7 @@ export async function createR2Upload(input: {
   date: string
   location: string
   responsible: string
+  vaccinatorName: string
   vaccinesPerformed: number
   remainingStock: number
   vaccinationInfo: string
@@ -85,6 +86,7 @@ export async function createR2Upload(input: {
     date: input.date,
     location: input.location,
     responsible: input.responsible,
+    vaccinatorName: input.vaccinatorName,
     vaccinesPerformed: input.vaccinesPerformed,
     remainingStock: input.remainingStock,
     vaccinationInfo: input.vaccinationInfo,
