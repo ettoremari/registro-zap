@@ -21,6 +21,7 @@ function App() {
   const photoInput = useRef<HTMLInputElement>(null)
   const [date, setDate] = useState(localDate)
   const [location, setLocation] = useState('')
+  const [vaccinationLocation, setVaccinationLocation] = useState('')
   const [responsible, setResponsible] = useState('')
   const [vaccinatorName, setVaccinatorName] = useState('')
   const [vaccinesPerformed, setVaccinesPerformed] = useState('')
@@ -63,6 +64,7 @@ function App() {
     const body = new FormData()
     body.append('date', date)
     body.append('location', location)
+    body.append('vaccinationLocation', vaccinationLocation)
     body.append('responsible', responsible)
     body.append('vaccinatorName', vaccinatorName)
     body.append('vaccinesPerformed', vaccinesPerformed)
@@ -88,6 +90,7 @@ function App() {
         if (request.status >= 200 && request.status < 300) {
           setMessage(`Enviado para a pasta “${result.folderName}”.`)
           setLocation('')
+          setVaccinationLocation('')
           setResponsible('')
           setVaccinatorName('')
           setVaccinesPerformed('')
@@ -141,6 +144,17 @@ function App() {
               onChange={(event) => setLocation(event.target.value)}
               maxLength={200}
               placeholder="Ex.: UBS Central"
+              required
+            />
+          </label>
+          <label>
+            Local de vacinação
+            <input
+              type="text"
+              value={vaccinationLocation}
+              onChange={(event) => setVaccinationLocation(event.target.value)}
+              maxLength={200}
+              placeholder="Ex.: sala de vacinação da UBS"
               required
             />
           </label>

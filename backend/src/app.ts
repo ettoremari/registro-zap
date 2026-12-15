@@ -28,7 +28,7 @@ const upload = multer({
   limits: {
     fileSize: maxFileSizeMb * 1024 * 1024,
     files: maxPhotos,
-    fields: 7,
+    fields: 8,
     fieldSize: 20000,
   },
   fileFilter: (_request, file, callback) => {
@@ -66,6 +66,7 @@ app.post(
       const {
         date,
         location,
+        vaccinationLocation,
         responsible = '',
         vaccinatorName = '',
         vaccinesPerformed,
@@ -79,6 +80,16 @@ app.post(
       if (typeof location !== 'string' || !location.trim() || location.length > 200) {
         response.status(400).json({
           error: 'Informe um local com até 200 caracteres.',
+        })
+        return
+      }
+      if (
+        typeof vaccinationLocation !== 'string' ||
+        !vaccinationLocation.trim() ||
+        vaccinationLocation.length > 200
+      ) {
+        response.status(400).json({
+          error: 'Informe o local de vacinação com até 200 caracteres.',
         })
         return
       }
@@ -123,6 +134,7 @@ app.post(
       const result = await createR2Upload({
         date,
         location: location.trim(),
+        vaccinationLocation: vaccinationLocation.trim(),
         responsible: responsible.trim(),
         vaccinatorName: vaccinatorName.trim(),
         vaccinesPerformed: Number(vaccinesPerformed),

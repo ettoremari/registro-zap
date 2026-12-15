@@ -36,6 +36,7 @@ test('uploads the record and photos under a unique R2 prefix', async (context) =
     {
       date: '2026-02-28',
       location: 'UBS Central',
+      vaccinationLocation: 'Sala 2 da UBS Central',
       responsible: 'Ana',
       vaccinatorName: 'João Silva',
       vaccinesPerformed: 12,

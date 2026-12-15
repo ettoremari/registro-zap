@@ -59,6 +59,7 @@ async function createUniqueRecordFolder(
 export async function createR2Upload(input: {
   date: string
   location: string
+  vaccinationLocation: string
   responsible: string
   vaccinatorName: string
   vaccinesPerformed: number
@@ -85,6 +86,7 @@ export async function createR2Upload(input: {
   const document = createRecordDocument({
     date: input.date,
     location: input.location,
+    vaccinationLocation: input.vaccinationLocation,
     responsible: input.responsible,
     vaccinatorName: input.vaccinatorName,
     vaccinesPerformed: input.vaccinesPerformed,

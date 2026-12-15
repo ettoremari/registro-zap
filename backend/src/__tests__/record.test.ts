@@ -23,6 +23,7 @@ test('writes the submitted fields and attached photos into the text document', (
   const content = createRecordDocument({
     date: '2026-02-28',
     location: 'UBS Central',
+    vaccinationLocation: 'Sala 2 da UBS Central',
     responsible: 'Ana',
     vaccinatorName: 'João Silva',
     vaccinesPerformed: 12,
@@ -32,6 +33,7 @@ test('writes the submitted fields and attached photos into the text document', (
   })
   assert.match(content, /Data: 2026-02-28/)
   assert.match(content, /Local: UBS Central/)
+  assert.match(content, /Local de vacinação: Sala 2 da UBS Central/)
   assert.match(content, /Nome de quem fez a vacina: João Silva/)
   assert.match(content, /Número de vacinas realizadas: 12/)
   assert.match(content, /Estoque restante: 35/)
