@@ -17,11 +17,11 @@ const maxFileSizeMb =
   Number.isFinite(configuredFileSizeMb) && configuredFileSizeMb > 0
     ? configuredFileSizeMb
     : 5
-const configuredMaxPhotos = Number(process.env.MAX_PHOTOS_PER_RECORD ?? 5)
+const configuredMaxPhotos = Number(process.env.MAX_PHOTOS_PER_RECORD ?? 20)
 const maxPhotos =
   Number.isFinite(configuredMaxPhotos) && configuredMaxPhotos > 0
     ? configuredMaxPhotos
-    : 5
+    : 20
 const uploadLimit = Number(process.env.UPLOAD_RATE_LIMIT_PER_WINDOW ?? 10)
 const upload = multer({
   storage: multer.memoryStorage(),
