@@ -79,6 +79,7 @@ app.post(
         })
         return
       }
+      // O campo obrigatório recebido do formulário é Tipo de Vacina; não exigir local de vacinação.
       if (typeof vaccineType !== 'string' || !vaccineType.trim() || vaccineType.length > 200) {
         response.status(400).json({
           error: 'Informe o tipo de vacina com até 200 caracteres.',
